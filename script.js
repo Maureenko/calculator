@@ -24,12 +24,34 @@ function operate(sign, num1, num2){
     num1 = Number(num1);
     num2 = Number(num2);
 
-    if (sign == '+') return add(num1, num2);
-    else if (sign == '-') return subtract(num1, num2);
-    else if (sign == '*') return multiply(num1, num2);
-    else if (sign == '/') return divide(num1, num2);
+    if (sign == '+') return Math.round(add(num1, num2) * 10000) / 10000;
+    else if (sign == '-') return Math.round(subtract(num1, num2) * 10000) / 10000;
+    else if (sign == '*') return Math.round(multiply(num1, num2) * 10000) / 10000;
+    else if (sign == '/'){
+        if (num2 == 0){
+            return "Error!!";
+        }
+        else return Math.round(divide(num1, num2) * 10000) / 10000;
+    }
 }
 
+function resetData(){
+    num1 = '';
+    num2 = '';
+    sign = '';
+    expression = '';
+    display.textContent = '';
+    resultShown = false;
+}
+
+function handleError(result){
+    if (result === "Error!!"){
+        display.textContent = " You cannot divide by zero";
+        resultShown = true;
+        return true;
+    }
+    return false;
+}
 
 const buttons = [
     '7', '8', '9', '/',
@@ -65,7 +87,8 @@ buttons.forEach(value => {
                 const operatorIndex = expression.indexOf(sign);
                 num2 = expression.slice(operatorIndex + 1);
 
-                const result = operate(sign, num1, num2);
+                let result = operate(sign, num1, num2);
+                if(handleError(result)) return;
                 expression = result;
                 display.textContent = expression;
             };
@@ -76,12 +99,14 @@ buttons.forEach(value => {
             display.textContent = expression;
         }
         else if(value === '='){
-            if (!num1 || !sign) return;
+            if (!num1 || !sign || display.textContent === '') return;
 
             const operatorIndex = expression.indexOf(sign);
             num2 = expression.slice(operatorIndex + 1);
 
-            const result = operate(sign, num1, num2);
+            let result = operate(sign, num1, num2);
+            if (handleError(result)) return;
+
             expression = result;
             display.textContent = expression;
 
@@ -91,12 +116,7 @@ buttons.forEach(value => {
             resultShown = true;
         }
         else if (value === 'C'){
-            num1 = '';
-            num2 = '';
-            sign = '';
-            expression = '';
-            display.textContent = '';
-            resultShown = false;
+            resetData();
         };
     });
     calculator.appendChild(button);
