@@ -18,6 +18,7 @@ let num1 = '';
 let num2 = '';
 let sign = '';
 let resultShown = false;
+let expression = '';
 
 function operate(sign, num1, num2){
     num1 = Number(num1);
@@ -47,13 +48,57 @@ buttons.forEach(value => {
     button.addEventListener('click', () => {
         if (value >= '0' && value <= '9'){
             if (resultShown){
-                display.textContent = '';
+                expression = '';
                 resultShown = false;
-            }
-            display.textContent += value;
+            };
+            expression += value;
+            display.textContent = expression;
         }
-    })
-    
+        else if (value === '+' || value === '-' || value === '*' || value === '/'){
+            if (expression === '') return;
+
+            if (resultShown){
+                resultShown = false;
+            };
+
+            if (sign){
+                const operatorIndex = expression.indexOf(sign);
+                num2 = expression.slice(operatorIndex + 1);
+
+                const result = operate(sign, num1, num2);
+                expression = result;
+                display.textContent = expression;
+            };
+
+            num1 = expression;
+            sign = value;
+            expression += value;
+            display.textContent = expression;
+        }
+        else if(value === '='){
+            if (!num1 || !sign) return;
+
+            const operatorIndex = expression.indexOf(sign);
+            num2 = expression.slice(operatorIndex + 1);
+
+            const result = operate(sign, num1, num2);
+            expression = result;
+            display.textContent = expression;
+
+            num1 = result;
+            num2 = '';
+            sign = '';
+            resultShown = true;
+        }
+        else if (value === 'C'){
+            num1 = '';
+            num2 = '';
+            sign = '';
+            expression = '';
+            display.textContent = '';
+            resultShown = false;
+        };
+    });
     calculator.appendChild(button);
 });
 
