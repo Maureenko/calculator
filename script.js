@@ -57,7 +57,8 @@ const buttons = [
     '7', '8', '9', '/',
     '4', '5', '6', '*',
     '1', '2', '3', '-',
-    '0', 'C', '+', '='
+    '0', '.', '+', '=',
+    'DEL', 'C'
 ];
 
 const calculator = document.getElementById('calculator');
@@ -117,8 +118,41 @@ buttons.forEach(value => {
         }
         else if (value === 'C'){
             resetData();
+        }
+        else if (value === 'DEL'){
+            expression = expression.slice(0, -1);
+            display.textContent = expression;
+        }
+        else if (value === '.'){
+            const operatorIndex = expression.indexOf(sign);
+            num2 = expression.slice(operatorIndex + 1);
+
+
+            if (resultShown){
+                expression = '0.';
+                resultShown = false;
+                display.textContent = expression;
+                return;
+            }
+            if (!sign){
+                if (!expression.includes('.')){
+                    expression += value;
+                    display.textContent = expression;
+                };
+            }
+            else{
+                if (!num2.includes('.')){
+                    expression += value;
+                    display.textContent = expression;
+                }
+            }
         };
     });
+
+    button.addEventListener('keydown', () => {
+            
+});
     calculator.appendChild(button);
 });
+
 

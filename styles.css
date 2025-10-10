@@ -4,6 +4,7 @@ body{
     align-items: center;
     justify-content: center;
     background-color: rgb(2, 47, 67);
+    cursor: pointer;
 }
 
 
@@ -13,7 +14,7 @@ body{
     align-items: center;
     justify-content: center;
     width: 320px;
-    height: 400px;
+    height: 450px;
     border:1px solid;
     background-color: rgb(240, 163, 62);
     gap:16px;
